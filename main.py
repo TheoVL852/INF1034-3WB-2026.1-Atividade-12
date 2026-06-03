@@ -61,7 +61,7 @@ while True:
 
     screen.fill((152,209,250))
     
-
+    #DESENHO DO MAPA ================================================================
     for i in range(len(mapa_joguinho)): # Para cada linha
         for j in range(len(mapa_joguinho[i])): # Para cada coluna (letra)
             if mapa_joguinho[i][j] == "G":
@@ -77,6 +77,7 @@ while True:
             elif mapa_joguinho[i][j] == "P":
                 screen.blit(tileset, (j * tile_size_joguinho, i * tile_size_joguinho), (128, 64, tile_size_joguinho, tile_size_joguinho))
     
+    #MOVIMENTAÇÃO JOGADOR ========================================
     keys = pygame.key.get_pressed()
     
     if keys[pygame.K_d]: #D para ir pra direita
@@ -88,6 +89,13 @@ while True:
     else: # Se não tá indo pra direita ou esquerda, ele ta parado
         parado = True
     
+    player_rect = pygame.Rect(384 + 35 + pos_x,384 + 35 + pos_y,25,32)
+    pygame.draw.rect(screen, (0,0,255), player_rect, 2)
+
+    if player_rect.colliderect(collider_1):
+        pos_x = old_pos_x
+        pos_y = old_pos_y
+
     if run_animation: #animação pra correr
         parado = False
         posicaoSheet = 192
@@ -104,6 +112,19 @@ while True:
     if pulando: # animação do pulo
         pos_y += altura 
         altura += 0.5 
+        player_rect = pygame.Rect(384 + 35 + pos_x,384 + 35 + pos_y,25,32)
+        if player_rect.colliderect(collider_1):
+
+            if altura > 0:  # está caindo
+
+                player_rect.bottom = collider_1.top
+
+                pos_y = player_rect.y - (384 + 35)
+
+                altura = 0
+                pulando = False
+        
+                
     if pos_y >= 0: 
         pos_y = 0
         pulando = False      
