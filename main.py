@@ -7,14 +7,14 @@ pygame.display.set_caption('Hello World!')
 clock = pygame.time.Clock()
 tile_size_joguinho = 64
 tileset = pygame.image.load("[64x64] Rocky Grass.png")
-collider_1 = pygame.Rect(0, 0, 0, 0)
+collider_1= pygame.Rect(0, 0, 0, 0)
 
 mapa_joguinho = [
   "XXXXXXXXXXXXXX",
+  "XXMXXXXXXXXXXX", 
   "XXXXXXXXXXXXXX", 
-  "XXXXXXXXXXXXXX", 
-  "XXXXXXXXXXXXXX", 
-  "XXXXXXXXXXXXXX", 
+  "XXXXXXXXMXXXXX", 
+  "XMXXXXXXXXXXXX", 
   "XXXXXXXXXXXXXX", 
   "XXXXXXXXXXXBXX", 
   "GGGGGGGGGGGTGG", 
@@ -76,6 +76,8 @@ while True:
                 pygame.draw.rect(screen, (0, 0, 255), collider_1, 2)
             elif mapa_joguinho[i][j] == "P":
                 screen.blit(tileset, (j * tile_size_joguinho, i * tile_size_joguinho), (128, 64, tile_size_joguinho, tile_size_joguinho))
+            elif mapa_joguinho[i][j] == "M":
+                screen.blit(tileset,(j * tile_size_joguinho, i * tile_size_joguinho), (448,320, tile_size_joguinho, tile_size_joguinho))
     
     #MOVIMENTAÇÃO JOGADOR ========================================
     keys = pygame.key.get_pressed()
@@ -113,18 +115,22 @@ while True:
         pos_y += altura 
         altura += 0.5 
         player_rect = pygame.Rect(384 + 35 + pos_x,384 + 35 + pos_y,25,32)
+        
         if player_rect.colliderect(collider_1):
-
-            if altura > 0:  # está caindo
+            if altura > 0:
 
                 player_rect.bottom = collider_1.top
 
                 pos_y = player_rect.y - (384 + 35)
 
                 altura = 0
-                pulando = False
-        
-                
+                pulando = False 
+            
+    
+    if not player_rect.colliderect(collider_1): # a gravidade funciona mas não consigo fazer ele poder pular enquanto está em cima do bloco
+        pulando = True
+
+
     if pos_y >= 0: 
         pos_y = 0
         pulando = False      
